@@ -1,0 +1,7 @@
+<h1>Confirmar exclusão</h1>
+<p>Tem certeza que quer excluir "{{ task.title }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Sim, excluir</button>
+</form>
+<a href="{% url 'task_list' %}">Cancelar</a>

@@ -1,0 +1,11 @@
+<h1>Lista de Tarefas</h1>
+<a href="{% url 'task_create' %}">Criar nova tarefa</a>
+<ul>
+    {% for task in tasks %}
+    <li>
+        {{ task.title }} - {% if task.completed %}Concluída{% else %}Pendente{% endif %}
+        <a href="{% url 'task_update' task.id %}">Editar</a>
+        <a href="{% url 'task_delete' task.id %}">Excluir</a>
+    </li>
+    {% endfor %}
+</ul>
